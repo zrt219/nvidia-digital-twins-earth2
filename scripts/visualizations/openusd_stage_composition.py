@@ -102,8 +102,8 @@ def generate_figure(output_dir="reports/figures"):
                     arrowprops=dict(arrowstyle='->', color='#c53030', lw=1.2, connectionstyle='arc3,rad=-0.1'),
                     fontweight='bold', fontsize=8.8, color='#9b2c2c')
 
-    axs[1].annotate('OpenUSD Deferred Payloads\n(1.3s at 500k prims, 37.5x faster)', xy=(400, usd_time[5]), xytext=(120, 10),
-                    arrowprops=dict(arrowstyle='->', color='#107c10', lw=1.2, connectionstyle='arc3,rad=0.12'),
+    axs[1].annotate('OpenUSD Deferred Payloads\n(1.3s at 500k prims, 37.5x faster)', xy=(395, usd_time[5]), xytext=(65, 13.5),
+                    arrowprops=dict(arrowstyle='->', color='#107c10', lw=1.2, connectionstyle='arc3,rad=-0.15'),
                     fontweight='bold', fontsize=8.8, color='#107c10')
 
     # Panel C: LIVRPS Evaluation Hierarchy
@@ -118,10 +118,10 @@ def generate_figure(output_dir="reports/figures"):
     axs[2].invert_yaxis()
     axs[2].set_xlabel('Composition Strength (Evaluation Precedence)')
     axs[2].set_title('C: OpenUSD LIVRPS Evaluation Hierarchy', loc='left', fontweight='bold')
-    axs[2].set_xlim(0, 8.2)
+    axs[2].set_xlim(0, 10.2)
     axs[2].grid(True, axis='x', linestyle=':', alpha=0.6)
 
-    axs[2].annotate('Strongest Precedence\n(Overwrites downstream)', xy=(6.0, 0), xytext=(6.2, 0.4),
+    axs[2].annotate('Strongest Precedence\n(Overwrites downstream)', xy=(6.0, 0), xytext=(6.2, 0.60),
                     arrowprops=dict(arrowstyle='->', color='#1a365d', lw=1.1, connectionstyle='arc3,rad=-0.1'),
                     fontsize=8.2, color='#1a365d', fontweight='bold')
 

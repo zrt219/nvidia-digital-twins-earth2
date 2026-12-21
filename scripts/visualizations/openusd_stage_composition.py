@@ -98,12 +98,12 @@ def generate_figure(output_dir="reports/figures"):
     axs[1].set_ylim(0, 55)
     axs[1].grid(True, linestyle=':', alpha=0.6)
 
-    axs[1].annotate('Monolithic Eager Parsing\n(48.8s at 500k prims)', xy=(400, mono_time[5]), xytext=(80, 40),
+    axs[1].annotate(f"Monolithic Eager Parsing\n({metrics['eager_parsing_time_500k_s']:.2f}s at 500k prims)", xy=(400, mono_time[5]), xytext=(55, 40),
                     arrowprops=dict(arrowstyle='->', color='#c53030', lw=1.2, connectionstyle='arc3,rad=-0.1'),
                     fontweight='bold', fontsize=8.8, color='#9b2c2c')
 
-    axs[1].annotate('OpenUSD Deferred Payloads\n(1.3s at 500k prims, 37.5x faster)', xy=(395, usd_time[5]), xytext=(65, 13.5),
-                    arrowprops=dict(arrowstyle='->', color='#107c10', lw=1.2, connectionstyle='arc3,rad=-0.15'),
+    axs[1].annotate(f"OpenUSD Deferred Payloads\n({metrics['deferred_payload_time_500k_s']:.2f}s at 500k prims, {metrics['parsing_speedup_factor']:.1f}x faster)", xy=(420, np.interp(420, prims_k, usd_time)), xytext=(175, 6.8),
+                    arrowprops=dict(arrowstyle='->', color='#107c10', lw=1.2, connectionstyle='arc3,rad=-0.12'),
                     fontweight='bold', fontsize=8.8, color='#107c10')
 
     # Panel C: LIVRPS Evaluation Hierarchy

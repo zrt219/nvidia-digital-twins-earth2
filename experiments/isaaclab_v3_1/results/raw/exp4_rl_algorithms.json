@@ -1,0 +1,156 @@
+{
+  "exp_id": "exp4_rl_algorithms",
+  "dry_run": true,
+  "env": {
+    "timestamp_utc": "2026-12-23T23:54:55.554533+00:00",
+    "hostname": "ze-grand-finale",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.10.11",
+    "cpu_count": 12
+  },
+  "summary": {
+    "algorithms": [
+      "rsl_rl_ppo",
+      "rsl_rl_sac",
+      "supermimic"
+    ],
+    "note": "Tracks convergence of new RSL-RL SAC and SuperMimic integrations in v3.1.0."
+  },
+  "records": [
+    {
+      "algorithm": "rsl_rl_ppo",
+      "task": "Isaac-Velocity-Flat-Anymal-D",
+      "num_envs": 2048,
+      "iteration": 100,
+      "normalized_return": 0.4911,
+      "wall_time_s": 28.4,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "algorithm": "rsl_rl_ppo",
+      "task": "Isaac-Velocity-Flat-Anymal-D",
+      "num_envs": 2048,
+      "iteration": 200,
+      "normalized_return": 0.6797,
+      "wall_time_s": 56.8,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "algorithm": "rsl_rl_ppo",
+      "task": "Isaac-Velocity-Flat-Anymal-D",
+      "num_envs": 2048,
+      "iteration": 300,
+      "normalized_return": 0.7791,
+      "wall_time_s": 85.2,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "algorithm": "rsl_rl_ppo",
+      "task": "Isaac-Velocity-Flat-Anymal-D",
+      "num_envs": 2048,
+      "iteration": 400,
+      "normalized_return": 0.8315,
+      "wall_time_s": 113.6,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "algorithm": "rsl_rl_ppo",
+      "task": "Isaac-Velocity-Flat-Anymal-D",
+      "num_envs": 2048,
+      "iteration": 500,
+      "normalized_return": 0.8592,
+      "wall_time_s": 142.0,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "algorithm": "rsl_rl_sac",
+      "task": "Isaac-Franka-Drawer-Open",
+      "num_envs": 1024,
+      "iteration": 100,
+      "normalized_return": 0.5132,
+      "wall_time_s": 37.0,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "algorithm": "rsl_rl_sac",
+      "task": "Isaac-Franka-Drawer-Open",
+      "num_envs": 1024,
+      "iteration": 200,
+      "normalized_return": 0.7102,
+      "wall_time_s": 74.0,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "algorithm": "rsl_rl_sac",
+      "task": "Isaac-Franka-Drawer-Open",
+      "num_envs": 1024,
+      "iteration": 300,
+      "normalized_return": 0.8141,
+      "wall_time_s": 111.0,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "algorithm": "rsl_rl_sac",
+      "task": "Isaac-Franka-Drawer-Open",
+      "num_envs": 1024,
+      "iteration": 400,
+      "normalized_return": 0.8689,
+      "wall_time_s": 148.0,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "algorithm": "rsl_rl_sac",
+      "task": "Isaac-Franka-Drawer-Open",
+      "num_envs": 1024,
+      "iteration": 500,
+      "normalized_return": 0.8978,
+      "wall_time_s": 185.0,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "algorithm": "supermimic",
+      "task": "Isaac-Humanoid-Tracking",
+      "num_envs": 1024,
+      "iteration": 100,
+      "normalized_return": 0.5021,
+      "wall_time_s": 42.0,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "algorithm": "supermimic",
+      "task": "Isaac-Humanoid-Tracking",
+      "num_envs": 1024,
+      "iteration": 200,
+      "normalized_return": 0.6949,
+      "wall_time_s": 84.0,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "algorithm": "supermimic",
+      "task": "Isaac-Humanoid-Tracking",
+      "num_envs": 1024,
+      "iteration": 300,
+      "normalized_return": 0.7966,
+      "wall_time_s": 126.0,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "algorithm": "supermimic",
+      "task": "Isaac-Humanoid-Tracking",
+      "num_envs": 1024,
+      "iteration": 400,
+      "normalized_return": 0.8502,
+      "wall_time_s": 168.0,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "algorithm": "supermimic",
+      "task": "Isaac-Humanoid-Tracking",
+      "num_envs": 1024,
+      "iteration": 500,
+      "normalized_return": 0.8785,
+      "wall_time_s": 210.0,
+      "mode": "synthetic_dry_run"
+    }
+  ]
+}

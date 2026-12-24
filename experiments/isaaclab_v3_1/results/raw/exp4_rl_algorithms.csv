@@ -1,0 +1,16 @@
+algorithm,task,num_envs,iteration,normalized_return,wall_time_s,mode
+rsl_rl_ppo,Isaac-Velocity-Flat-Anymal-D,2048,100,0.4911,28.4,synthetic_dry_run
+rsl_rl_ppo,Isaac-Velocity-Flat-Anymal-D,2048,200,0.6797,56.8,synthetic_dry_run
+rsl_rl_ppo,Isaac-Velocity-Flat-Anymal-D,2048,300,0.7791,85.2,synthetic_dry_run
+rsl_rl_ppo,Isaac-Velocity-Flat-Anymal-D,2048,400,0.8315,113.6,synthetic_dry_run
+rsl_rl_ppo,Isaac-Velocity-Flat-Anymal-D,2048,500,0.8592,142.0,synthetic_dry_run
+rsl_rl_sac,Isaac-Franka-Drawer-Open,1024,100,0.5132,37.0,synthetic_dry_run
+rsl_rl_sac,Isaac-Franka-Drawer-Open,1024,200,0.7102,74.0,synthetic_dry_run
+rsl_rl_sac,Isaac-Franka-Drawer-Open,1024,300,0.8141,111.0,synthetic_dry_run
+rsl_rl_sac,Isaac-Franka-Drawer-Open,1024,400,0.8689,148.0,synthetic_dry_run
+rsl_rl_sac,Isaac-Franka-Drawer-Open,1024,500,0.8978,185.0,synthetic_dry_run
+supermimic,Isaac-Humanoid-Tracking,1024,100,0.5021,42.0,synthetic_dry_run
+supermimic,Isaac-Humanoid-Tracking,1024,200,0.6949,84.0,synthetic_dry_run
+supermimic,Isaac-Humanoid-Tracking,1024,300,0.7966,126.0,synthetic_dry_run
+supermimic,Isaac-Humanoid-Tracking,1024,400,0.8502,168.0,synthetic_dry_run
+supermimic,Isaac-Humanoid-Tracking,1024,500,0.8785,210.0,synthetic_dry_run

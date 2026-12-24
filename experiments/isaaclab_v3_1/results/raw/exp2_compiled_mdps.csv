@@ -1,0 +1,11 @@
+task,exec_mode,num_envs,mdp_step_ms,envs_per_sec,mode
+Isaac-Cartpole,eager,512,0.5422,944301.0,synthetic_dry_run
+Isaac-Cartpole,compiled,512,0.1215,4213991.8,synthetic_dry_run
+Isaac-Cartpole,eager,1024,0.6343,1614378.1,synthetic_dry_run
+Isaac-Cartpole,compiled,1024,0.1342,7630402.4,synthetic_dry_run
+Isaac-Cartpole,eager,4096,1.1873,3449844.2,synthetic_dry_run
+Isaac-Cartpole,compiled,4096,0.1885,21729443.0,synthetic_dry_run
+Isaac-Cartpole,eager,8192,1.9246,4256468.9,synthetic_dry_run
+Isaac-Cartpole,compiled,8192,0.2291,35757311.2,synthetic_dry_run
+Isaac-Cartpole,eager,16384,3.3991,4820099.4,synthetic_dry_run
+Isaac-Cartpole,compiled,16384,0.2698,60726464.0,synthetic_dry_run

@@ -1,0 +1,60 @@
+suite:
+  name: "IsaacLab v3.1.0 Full Experiment Suite"
+  isaaclab_tag: "v3.1.0"
+  python_version: "3.12"
+  pytorch_version: "2.11"
+  cuda_version: "13.0"
+  warp_version: "1.20.1"
+  newton_version: "1.9.0"
+  seeds: [42, 123, 2026]
+  output_dir: "experiments/isaaclab_v3_1/results"
+
+exp1_physics_solvers:
+  tasks:
+    - "Isaac-Franka-Drawer-Open"
+    - "Isaac-Velocity-Flat-Anymal-D"
+  backends:
+    - "newton_steel"
+    - "newton_mjwarp"
+    - "ovphysx"
+  num_envs_sweep: [512, 1024, 2048, 4096]
+  steps_per_run: 1000
+
+exp2_compiled_mdps:
+  task: "Isaac-Cartpole"
+  modes: ["eager", "compiled"]
+  num_envs_sweep: [512, 1024, 4096, 8192, 16384]
+  steps_per_run: 2000
+
+exp3_sensors_rendering:
+  sensors:
+    - "optix_rgb_camera"
+    - "foveated_camera"
+    - "standalone_rtx_lidar"
+    - "hydroelastic_tactile"
+  num_envs_sweep: [64, 256, 512, 1024]
+  steps_per_run: 500
+
+exp4_rl_algorithms:
+  runs:
+    - {algorithm: "rsl_rl_ppo", task: "Isaac-Velocity-Flat-Anymal-D", num_envs: 2048}
+    - {algorithm: "rsl_rl_sac", task: "Isaac-Franka-Drawer-Open", num_envs: 1024}
+    - {algorithm: "supermimic", task: "Isaac-Humanoid-Tracking", num_envs: 1024}
+  max_iterations: 500
+
+exp5_asteroid_microgravity:
+  body: "101955_Bennu_proxy"
+  gravity_m_s2: 0.0001
+  solver: "newton_steel"
+  tactile_mode: "hydroelastic"
+  pad_friction_sweep: [0.3, 0.6, 0.9]
+  hop_impulse_n_s: [0.5, 1.5, 3.0]
+  num_envs: 1024
+  horizon_steps: 2000
+
+exp6_cosmology_nbody_warp:
+  softening_kpc: 1.5
+  dt_myr: 0.5
+  particle_counts: [4096, 16384, 65536, 131072]
+  backends: ["warp_kernel", "newton_particle_proxy"]
+  steps_per_run: 200

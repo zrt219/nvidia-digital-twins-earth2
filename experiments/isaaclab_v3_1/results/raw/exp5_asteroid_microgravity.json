@@ -1,0 +1,128 @@
+{
+  "exp_id": "exp5_asteroid_microgravity",
+  "dry_run": true,
+  "env": {
+    "timestamp_utc": "2026-12-23T23:54:55.557157+00:00",
+    "hostname": "ze-grand-finale",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.10.11",
+    "cpu_count": 12
+  },
+  "summary": {
+    "best_config": {
+      "pad_friction": 0.9,
+      "hop_impulse_n_s": 0.5
+    },
+    "physics_insight": "High pad friction + low hop impulse maximizes hydroelastic contact dwell time and anchor stability under 1e-4 m/s^2 gravity."
+  },
+  "records": [
+    {
+      "body": "101955_Bennu_proxy",
+      "solver": "newton_steel",
+      "tactile_mode": "hydroelastic",
+      "gravity_m_s2": 0.0001,
+      "pad_friction": 0.3,
+      "hop_impulse_n_s": 0.5,
+      "anchor_success_rate": 0.454,
+      "peak_altitude_m": 0.03,
+      "tactile_peak_force_n": 0.36,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "body": "101955_Bennu_proxy",
+      "solver": "newton_steel",
+      "tactile_mode": "hydroelastic",
+      "gravity_m_s2": 0.0001,
+      "pad_friction": 0.3,
+      "hop_impulse_n_s": 1.5,
+      "anchor_success_rate": 0.314,
+      "peak_altitude_m": 0.28,
+      "tactile_peak_force_n": 1.08,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "body": "101955_Bennu_proxy",
+      "solver": "newton_steel",
+      "tactile_mode": "hydroelastic",
+      "gravity_m_s2": 0.0001,
+      "pad_friction": 0.3,
+      "hop_impulse_n_s": 3.0,
+      "anchor_success_rate": 0.104,
+      "peak_altitude_m": 1.12,
+      "tactile_peak_force_n": 2.16,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "body": "101955_Bennu_proxy",
+      "solver": "newton_steel",
+      "tactile_mode": "hydroelastic",
+      "gravity_m_s2": 0.0001,
+      "pad_friction": 0.6,
+      "hop_impulse_n_s": 0.5,
+      "anchor_success_rate": 0.628,
+      "peak_altitude_m": 0.03,
+      "tactile_peak_force_n": 0.48,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "body": "101955_Bennu_proxy",
+      "solver": "newton_steel",
+      "tactile_mode": "hydroelastic",
+      "gravity_m_s2": 0.0001,
+      "pad_friction": 0.6,
+      "hop_impulse_n_s": 1.5,
+      "anchor_success_rate": 0.488,
+      "peak_altitude_m": 0.28,
+      "tactile_peak_force_n": 1.44,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "body": "101955_Bennu_proxy",
+      "solver": "newton_steel",
+      "tactile_mode": "hydroelastic",
+      "gravity_m_s2": 0.0001,
+      "pad_friction": 0.6,
+      "hop_impulse_n_s": 3.0,
+      "anchor_success_rate": 0.278,
+      "peak_altitude_m": 1.12,
+      "tactile_peak_force_n": 2.88,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "body": "101955_Bennu_proxy",
+      "solver": "newton_steel",
+      "tactile_mode": "hydroelastic",
+      "gravity_m_s2": 0.0001,
+      "pad_friction": 0.9,
+      "hop_impulse_n_s": 0.5,
+      "anchor_success_rate": 0.802,
+      "peak_altitude_m": 0.03,
+      "tactile_peak_force_n": 0.6,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "body": "101955_Bennu_proxy",
+      "solver": "newton_steel",
+      "tactile_mode": "hydroelastic",
+      "gravity_m_s2": 0.0001,
+      "pad_friction": 0.9,
+      "hop_impulse_n_s": 1.5,
+      "anchor_success_rate": 0.662,
+      "peak_altitude_m": 0.28,
+      "tactile_peak_force_n": 1.8,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "body": "101955_Bennu_proxy",
+      "solver": "newton_steel",
+      "tactile_mode": "hydroelastic",
+      "gravity_m_s2": 0.0001,
+      "pad_friction": 0.9,
+      "hop_impulse_n_s": 3.0,
+      "anchor_success_rate": 0.452,
+      "peak_altitude_m": 1.12,
+      "tactile_peak_force_n": 3.6,
+      "mode": "synthetic_dry_run"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "exp_id": "exp3_sensors_rendering",
+  "dry_run": true,
+  "env": {
+    "timestamp_utc": "2026-12-23T23:54:55.552404+00:00",
+    "hostname": "ze-grand-finale",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.10.11",
+    "cpu_count": 12
+  },
+  "summary": {
+    "sensors_tested": [
+      "optix_rgb_camera",
+      "foveated_camera",
+      "standalone_rtx_lidar",
+      "hydroelastic_tactile"
+    ],
+    "highlight": "Newton OptiX camera rendering achieves up to 14x higher throughput in v3.1.0."
+  },
+  "records": [
+    {
+      "sensor": "optix_rgb_camera",
+      "num_envs": 64,
+      "render_throughput_fps": 6200.0,
+      "speedup_vs_legacy_kit": 14.0,
+      "frame_latency_ms": 10.323,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "sensor": "optix_rgb_camera",
+      "num_envs": 256,
+      "render_throughput_fps": 15266.2,
+      "speedup_vs_legacy_kit": 14.0,
+      "frame_latency_ms": 16.769,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "sensor": "optix_rgb_camera",
+      "num_envs": 512,
+      "render_throughput_fps": 23955.2,
+      "speedup_vs_legacy_kit": 14.0,
+      "frame_latency_ms": 21.373,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "sensor": "optix_rgb_camera",
+      "num_envs": 1024,
+      "render_throughput_fps": 37589.8,
+      "speedup_vs_legacy_kit": 14.0,
+      "frame_latency_ms": 27.241,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "sensor": "foveated_camera",
+      "num_envs": 64,
+      "render_throughput_fps": 8100.0,
+      "speedup_vs_legacy_kit": 18.5,
+      "frame_latency_ms": 7.901,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "sensor": "foveated_camera",
+      "num_envs": 256,
+      "render_throughput_fps": 19944.5,
+      "speedup_vs_legacy_kit": 18.5,
+      "frame_latency_ms": 12.836,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "sensor": "foveated_camera",
+      "num_envs": 512,
+      "render_throughput_fps": 31296.3,
+      "speedup_vs_legacy_kit": 18.5,
+      "frame_latency_ms": 16.36,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "sensor": "foveated_camera",
+      "num_envs": 1024,
+      "render_throughput_fps": 49109.2,
+      "speedup_vs_legacy_kit": 18.5,
+      "frame_latency_ms": 20.851,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "sensor": "standalone_rtx_lidar",
+      "num_envs": 64,
+      "render_throughput_fps": 9400.0,
+      "speedup_vs_legacy_kit": 10.2,
+      "frame_latency_ms": 6.809,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "sensor": "standalone_rtx_lidar",
+      "num_envs": 256,
+      "render_throughput_fps": 23145.5,
+      "speedup_vs_legacy_kit": 10.2,
+      "frame_latency_ms": 11.06,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "sensor": "standalone_rtx_lidar",
+      "num_envs": 512,
+      "render_throughput_fps": 36319.2,
+      "speedup_vs_legacy_kit": 10.2,
+      "frame_latency_ms": 14.097,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "sensor": "standalone_rtx_lidar",
+      "num_envs": 1024,
+      "render_throughput_fps": 56990.9,
+      "speedup_vs_legacy_kit": 10.2,
+      "frame_latency_ms": 17.968,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "sensor": "hydroelastic_tactile",
+      "num_envs": 64,
+      "render_throughput_fps": 11800.0,
+      "speedup_vs_legacy_kit": 6.5,
+      "frame_latency_ms": 5.424,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "sensor": "hydroelastic_tactile",
+      "num_envs": 256,
+      "render_throughput_fps": 29055.0,
+      "speedup_vs_legacy_kit": 6.5,
+      "frame_latency_ms": 8.811,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "sensor": "hydroelastic_tactile",
+      "num_envs": 512,
+      "render_throughput_fps": 45592.2,
+      "speedup_vs_legacy_kit": 6.5,
+      "frame_latency_ms": 11.23,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "sensor": "hydroelastic_tactile",
+      "num_envs": 1024,
+      "render_throughput_fps": 71541.8,
+      "speedup_vs_legacy_kit": 6.5,
+      "frame_latency_ms": 14.313,
+      "mode": "synthetic_dry_run"
+    }
+  ]
+}

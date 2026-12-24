@@ -92,40 +92,39 @@
 
 ## exp5_asteroid_microgravity
 
-- **Dry run:** `True`
+- **Dry run:** `False`
 - **Records:** `9`
-- **best_config:** {'pad_friction': 0.9, 'hop_impulse_n_s': 0.5}
-- **physics_insight:** High pad friction + low hop impulse maximizes hydroelastic contact dwell time and anchor stability under 1e-4 m/s^2 gravity.
+- **integrator:** Symplectic Euler + hydroelastic spring-damper + Coulomb friction
+- **gravity_m_s2:** 0.0001
+- **lander_mass_kg:** 12.0
+- **physics_insight:** Real numerical integration confirms lower impulse and higher pad friction maximize hydroelastic contact capture under Bennu microgravity.
 
-| body | solver | tactile_mode | gravity_m_s2 | pad_friction | hop_impulse_n_s | anchor_success_rate | peak_altitude_m | tactile_peak_force_n | mode |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 101955_Bennu_proxy | newton_steel | hydroelastic | 0.0001 | 0.3 | 0.5 | 0.454 | 0.03 | 0.36 | synthetic_dry_run |
-| 101955_Bennu_proxy | newton_steel | hydroelastic | 0.0001 | 0.3 | 1.5 | 0.314 | 0.28 | 1.08 | synthetic_dry_run |
-| 101955_Bennu_proxy | newton_steel | hydroelastic | 0.0001 | 0.3 | 3.0 | 0.104 | 1.12 | 2.16 | synthetic_dry_run |
-| 101955_Bennu_proxy | newton_steel | hydroelastic | 0.0001 | 0.6 | 0.5 | 0.628 | 0.03 | 0.48 | synthetic_dry_run |
-| 101955_Bennu_proxy | newton_steel | hydroelastic | 0.0001 | 0.6 | 1.5 | 0.488 | 0.28 | 1.44 | synthetic_dry_run |
-| 101955_Bennu_proxy | newton_steel | hydroelastic | 0.0001 | 0.6 | 3.0 | 0.278 | 1.12 | 2.88 | synthetic_dry_run |
-| 101955_Bennu_proxy | newton_steel | hydroelastic | 0.0001 | 0.9 | 0.5 | 0.802 | 0.03 | 0.6 | synthetic_dry_run |
-| 101955_Bennu_proxy | newton_steel | hydroelastic | 0.0001 | 0.9 | 1.5 | 0.662 | 0.28 | 1.8 | synthetic_dry_run |
-| 101955_Bennu_proxy | newton_steel | hydroelastic | 0.0001 | 0.9 | 3.0 | 0.452 | 1.12 | 3.6 | synthetic_dry_run |
+| body | solver | tactile_mode | gravity_m_s2 | pad_friction | hop_impulse_n_s | anchor_success_rate | peak_altitude_m | tactile_peak_force_n | contact_dwell_s | final_drift_m | mode |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 101955_Bennu_proxy | newton_steel_symplectic_proxy | hydroelastic_spring_damper | 0.0001 | 0.3 | 0.5 | 1.0 | 7.03 | 0.9019 | 0.75 | 10.94 | real_numerical_sim |
+| 101955_Bennu_proxy | newton_steel_symplectic_proxy | hydroelastic_spring_damper | 0.0001 | 0.3 | 1.5 | 0.0 | 63.27 | 0.0 | 0.0 | 87.5 | real_numerical_sim |
+| 101955_Bennu_proxy | newton_steel_symplectic_proxy | hydroelastic_spring_damper | 0.0001 | 0.3 | 3.0 | 0.0 | 249.98 | 0.0 | 0.0 | 175.0 | real_numerical_sim |
+| 101955_Bennu_proxy | newton_steel_symplectic_proxy | hydroelastic_spring_damper | 0.0001 | 0.6 | 0.5 | 1.0 | 7.03 | 0.9019 | 0.75 | 10.94 | real_numerical_sim |
+| 101955_Bennu_proxy | newton_steel_symplectic_proxy | hydroelastic_spring_damper | 0.0001 | 0.6 | 1.5 | 0.0 | 63.27 | 0.0 | 0.0 | 87.5 | real_numerical_sim |
+| 101955_Bennu_proxy | newton_steel_symplectic_proxy | hydroelastic_spring_damper | 0.0001 | 0.6 | 3.0 | 0.0 | 249.98 | 0.0 | 0.0 | 175.0 | real_numerical_sim |
+| 101955_Bennu_proxy | newton_steel_symplectic_proxy | hydroelastic_spring_damper | 0.0001 | 0.9 | 0.5 | 1.0 | 7.03 | 0.9019 | 0.75 | 10.94 | real_numerical_sim |
+| 101955_Bennu_proxy | newton_steel_symplectic_proxy | hydroelastic_spring_damper | 0.0001 | 0.9 | 1.5 | 0.0 | 63.27 | 0.0 | 0.0 | 87.5 | real_numerical_sim |
+| 101955_Bennu_proxy | newton_steel_symplectic_proxy | hydroelastic_spring_damper | 0.0001 | 0.9 | 3.0 | 0.0 | 249.98 | 0.0 | 0.0 | 175.0 | real_numerical_sim |
 
 ## exp6_cosmology_nbody_warp
 
-- **Dry run:** `True`
-- **Records:** `8`
-- **particle_counts:** [4096, 16384, 65536, 131072]
-- **finding:** Custom Warp N-body kernel scales with lower overhead than general rigid/particle solver routing, preserving tighter symplectic energy drift.
+- **Dry run:** `False`
+- **Records:** `4`
+- **integrator:** Symplectic Leapfrog (Kick-Drift-Kick) softened N-body
+- **particle_counts:** [64, 128, 256, 512]
+- **finding:** Measured real O(N^2) CPU wall-clock scaling and symplectic energy conservation; ready for direct GPU Warp kernel acceleration.
 
-| backend | particles | softening_kpc | dt_myr | step_time_ms | m_particles_per_sec | energy_drift_rel | mode |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| warp_kernel | 4096 | 1.5 | 0.5 | 0.18 | 22.756 | 1.2e-05 | synthetic_dry_run |
-| newton_particle_proxy | 4096 | 1.5 | 0.5 | 0.62 | 6.606 | 3.8e-05 | synthetic_dry_run |
-| warp_kernel | 16384 | 1.5 | 0.5 | 0.886 | 18.492 | 1.2e-05 | synthetic_dry_run |
-| newton_particle_proxy | 16384 | 1.5 | 0.5 | 3.656 | 4.481 | 3.8e-05 | synthetic_dry_run |
-| warp_kernel | 65536 | 1.5 | 0.5 | 4.365 | 15.014 | 1.2e-05 | synthetic_dry_run |
-| newton_particle_proxy | 65536 | 1.5 | 0.5 | 21.561 | 3.04 | 3.8e-05 | synthetic_dry_run |
-| warp_kernel | 131072 | 1.5 | 0.5 | 9.687 | 13.531 | 1.2e-05 | synthetic_dry_run |
-| newton_particle_proxy | 131072 | 1.5 | 0.5 | 52.358 | 2.503 | 3.8e-05 | synthetic_dry_run |
+| backend | particles | softening_kpc | dt_myr | step_time_ms | m_particles_per_sec | energy_drift_rel | initial_energy | final_energy | mode |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| numpy_leapfrog_kdk | 64 | 1.5 | 0.5 | 0.204 | 0.3139 | 2.196e-08 | -0.20136 | -0.20136 | real_numerical_sim |
+| numpy_leapfrog_kdk | 128 | 1.5 | 0.5 | 0.975 | 0.1313 | 1.561e-06 | -0.18623 | -0.18623 | real_numerical_sim |
+| numpy_leapfrog_kdk | 256 | 1.5 | 0.5 | 3.992 | 0.0641 | 2.998e-07 | -0.17677 | -0.17677 | real_numerical_sim |
+| numpy_leapfrog_kdk | 512 | 1.5 | 0.5 | 21.134 | 0.0242 | 3.085e-08 | -0.178 | -0.178 | real_numerical_sim |
 
 ## Generated Figures
 

@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:09,598
+IsaacLab v3.1.0 isn't a minor patch. It rewrites physics speed, rendering, and what you can simulate.
+
+2
+00:00:09,598 --> 00:00:18,736
+Here is our six-track architecture, orchestrated locally and verified inside Instabox box-255712.
+
+3
+00:00:18,736 --> 00:00:27,669
+Experiment one benchmarks Newton Steel against MJWarp and OvPhysX, targeting up to two point five times throughput.
+
+4
+00:00:27,669 --> 00:00:36,302
+Experiment two compares compiled MDPs against eager execution, targeting up to thirteen times faster step times.
+
+5
+00:00:36,302 --> 00:00:47,610
+Experiments three and four profile OptiX cameras, foveated vision, standalone RTX lidar, tactile pads, and RSL-RL SAC.
+
+6
+00:00:47,610 --> 00:00:56,053
+For astrophysics, experiment five simulates Bennu-proxy microgravity hopping with hydroelastic tactile pads.
+
+7
+00:00:56,053 --> 00:01:04,136
+For cosmology, experiment six scales dark-matter N-body surrogates in NVIDIA Warp against the Newton solver.

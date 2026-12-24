@@ -63,15 +63,16 @@ def _make_figures(raw_dir: Path, fig_dir: Path) -> list[str]:
         plt.close(fig)
         generated.append(out.name)
 
-    # Exp 6: Cosmology N-Body Scaling
+    # Exp 6: Cosmology N-Body Scaling (dynamic backends so real Leapfrog data plots cleanly)
     exp6 = _load_json(raw_dir / "exp6_cosmology_nbody_warp.json")
     if exp6 and exp6.get("records"):
         fig, ax = plt.subplots(figsize=(7.5, 4.5), dpi=150)
-        for backend in ["warp_kernel", "newton_particle_proxy"]:
-            rows = [r for r in exp6["records"] if r["backend"] == backend]
+        backends = sorted({r["backend"] for r in exp6["records"]})
+        for backend in backends:
+            rows = sorted([r for r in exp6["records"] if r["backend"] == backend], key=lambda x: x["particles"])
             if rows:
-                ax.plot([r["particles"] for r in rows], [r["step_time_ms"] for r in rows], marker="^", label=backend)
-        ax.set_title("Exp 6: Cosmology N-Body Surrogate Step Time")
+                ax.plot([r["particles"] for r in rows], [r["step_time_ms"] for r in rows], marker="^", lw=2.2, label=backend)
+        ax.set_title("Exp 6: Cosmology N-Body Step Time (Real Leapfrog KDK)")
         ax.set_xlabel("Particles (N)")
         ax.set_ylabel("Step Time (ms)")
         ax.set_xscale("log", base=2)

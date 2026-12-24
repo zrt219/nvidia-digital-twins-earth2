@@ -1,19 +1,11 @@
 1
-00:00:00,000 --> 00:00:06,348
-Six IsaacLab v3.1.0 experiments, verified end to end.
+00:00:00,000 --> 00:00:06,473
+Six IsaacLab v3.1.0 experiments with real numerical simulations.
 
 2
-00:00:06,348 --> 00:00:12,037
-Newton Steel beats MJWarp and OvPhysX across environment counts.
+00:00:06,473 --> 00:00:11,542
+Live Bennu microgravity hopping with hydroelastic tactile capture.
 
 3
-00:00:12,037 --> 00:00:16,880
-Compiled MDPs slash step latency up to thirteen times.
-
-4
-00:00:16,880 --> 00:00:23,274
-Astrophysics: hydroelastic pads stabilize hopping under Bennu microgravity.
-
-5
-00:00:23,274 --> 00:00:29,637
-Cosmology: Warp N-body scaling to over one hundred thirty thousand particles.
+00:00:11,542 --> 00:00:16,555
+Live cosmology N-body halo swirl with Leapfrog integration.

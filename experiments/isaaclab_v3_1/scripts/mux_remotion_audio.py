@@ -97,7 +97,7 @@ def main() -> None:
     # Exact 8 scenes x 6.0s each = 48.0s (180 frames/scene @ 30fps)
     cues_16x9 = [
         (0.2, "IsaacLab v3.1.0, six-track experiment suite."),
-        (6.2, "Verified locally and inside Instabox."),
+        (6.2, "Verified locally and inside Instuhbox."),
         (12.2, "Experiment one: Newton Steel leads at 4K envs."),
         (18.2, "Experiment two: compiled MDPs slash step latency."),
         (24.2, "Experiment three: OptiX, lidar, and tactile sensors."),

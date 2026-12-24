@@ -157,6 +157,34 @@ const LidarVisual: React.FC = () => {
   );
 };
 
+const RLCurvesVisual: React.FC = () => {
+  const frame = useCurrentFrame();
+  const prog = Math.min(1, frame / 130);
+  const series = [
+    ["rsl_rl_sac", "#4ADE80"],
+    ["supermimic", "#A78BFA"],
+    ["rsl_rl_ppo", "#38BDF8"],
+  ] as const;
+  return (
+    <svg width={760} height={500} viewBox="0 0 760 500">
+      <text x={40} y={54} fill="#E2E8F0" fontSize={22} fontWeight={700}>Real JSON Learning Curves (iter 100–500)</text>
+      <line x1={70} y1={410} x2={700} y2={410} stroke="#475569" strokeWidth={3} />
+      <line x1={70} y1={95} x2={70} y2={410} stroke="#475569" strokeWidth={3} />
+      {series.map(([algo, col]) => {
+        const rows = exp4.records.filter((r) => r.algorithm === algo);
+        const pts = rows.map((r) => {
+          const x = 70 + ((r.iteration - 100) / 400) * 610;
+          const y = 410 - r.normalized_return * 290;
+          return `${x},${y}`;
+        });
+        const shown = Math.max(2, Math.ceil(prog * pts.length));
+        return <polyline key={algo} points={pts.slice(0, shown).join(" ")} fill="none" stroke={col} strokeWidth={5} strokeLinecap="round" />;
+      })}
+      <text x={385} y={456} textAnchor="middle" fill="#94A3B8" fontSize={18}>Training Iteration (100 → 500)</text>
+    </svg>
+  );
+};
+
 const BennuVisual: React.FC = () => {
   const frame = useCurrentFrame();
   const u = (frame % 160) / 160;
@@ -216,13 +244,13 @@ export const Explainer16x9: React.FC = () => {
         <SplitScene badge="EXP 3 • SENSORS" title="Rendering at 1,024 Envs" subtitle="OptiX, Foveated, RTX Lidar & Tactile" caption="OptiX and tactile sensors scale cleanly to 1,024 environments." visual={<LidarVisual />} data={<MiniBars title="Render FPS" items={e3Rows.map((r) => ({ label: r.sensor, value: r.render_throughput_fps, color: "#38BDF8", fmt: `${r.render_throughput_fps.toLocaleString()}` }))} />} />
       </Sequence>
       <Sequence from={900} durationInFrames={180}>
-        <SplitScene badge="EXP 4 • RL ALGORITHMS" title="500-Iteration Convergence" subtitle="RSL-RL PPO, SAC & SuperMimic" caption="RSL-RL SAC achieves the highest normalized return." visual={<SolverRaceVisual />} data={<MiniBars title="Normalized Return" items={e4Last.map((r) => ({ label: r.algorithm, value: r.normalized_return, color: r.algorithm === "rsl_rl_sac" ? "#4ADE80" : "#A78BFA", fmt: `${r.normalized_return.toFixed(3)}` }))} />} />
+        <SplitScene badge="EXP 4 • RL ALGORITHMS" title="500-Iteration Convergence" subtitle="RSL-RL PPO, SAC & SuperMimic" caption="RSL-RL SAC achieves the highest normalized return." visual={<RLCurvesVisual />} data={<MiniBars title="Normalized Return" items={e4Last.map((r) => ({ label: r.algorithm, value: r.normalized_return, color: r.algorithm === "rsl_rl_sac" ? "#4ADE80" : "#A78BFA", fmt: `${r.normalized_return.toFixed(3)}` }))} />} />
       </Sequence>
       <Sequence from={1080} durationInFrames={180}>
         <SplitScene badge="EXP 5 • ASTROPHYSICS" title="Bennu Microgravity Hop (μ = 0.9)" subtitle="Real Symplectic Euler + hydroelastic contact" tagColor="#F97316" caption="Real symplectic integration tracks Bennu hop altitude." visual={<BennuVisual />} data={<MiniBars title="Peak Altitude (m)" items={e5Best.map((r) => ({ label: `impulse ${r.hop_impulse_n_s} N·s`, value: r.peak_altitude_m, color: "#F97316", fmt: `${r.peak_altitude_m.toFixed(1)} m` }))} />} />
       </Sequence>
       <Sequence from={1260} durationInFrames={180}>
-        <SplitScene badge="EXP 6 • COSMOLOGY" title="Leapfrog KDK N-Body Halo" subtitle="Real O(N²) CPU step time & energy drift" tagColor="#A78BFA" caption="Real Leapfrog KDK tracks halo orbits and energy drift." visual={<NBodyVisual />} data={<MiniBars title="Step Time (ms)" items={e6Rows.map((r) => ({ label: `N = ${r.particles}`, value: r.step_time_ms, color: "#A78BFA", fmt: `${r.step_time_ms.toFixed(2)} ms` }))} />} />
+        <SplitScene badge="EXP 6 • COSMOLOGY" title="Leapfrog KDK N-Body Halo" subtitle="Real O(N²) CPU step time & |ΔE/E₀| drift" tagColor="#A78BFA" caption="Real Leapfrog KDK tracks halo orbits and energy drift." visual={<NBodyVisual />} data={<MiniBars title="Step Time (ms) & |ΔE/E₀|" items={e6Rows.map((r) => ({ label: `N=${r.particles} (ΔE=${r.energy_drift_rel.toExponential(1)})`, value: r.step_time_ms, color: "#A78BFA", fmt: `${r.step_time_ms.toFixed(2)} ms` }))} />} />
       </Sequence>
     </AbsoluteFill>
   );

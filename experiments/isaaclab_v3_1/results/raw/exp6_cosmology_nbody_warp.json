@@ -1,102 +1,71 @@
 {
   "exp_id": "exp6_cosmology_nbody_warp",
-  "dry_run": true,
+  "dry_run": false,
   "env": {
-    "timestamp_utc": "2026-12-23T23:54:55.558770+00:00",
+    "timestamp_utc": "2026-12-24T02:35:45.408639+00:00",
     "hostname": "ze-grand-finale",
     "platform": "Windows-10-10.0.19045-SP0",
     "python": "3.10.11",
     "cpu_count": 12
   },
   "summary": {
+    "integrator": "Symplectic Leapfrog (Kick-Drift-Kick) softened N-body",
     "particle_counts": [
-      4096,
-      16384,
-      65536,
-      131072
+      64,
+      128,
+      256,
+      512
     ],
-    "finding": "Custom Warp N-body kernel scales with lower overhead than general rigid/particle solver routing, preserving tighter symplectic energy drift."
+    "finding": "Measured real O(N^2) CPU wall-clock scaling and symplectic energy conservation; ready for direct GPU Warp kernel acceleration."
   },
   "records": [
     {
-      "backend": "warp_kernel",
-      "particles": 4096,
+      "backend": "numpy_leapfrog_kdk",
+      "particles": 64,
       "softening_kpc": 1.5,
       "dt_myr": 0.5,
-      "step_time_ms": 0.18,
-      "m_particles_per_sec": 22.756,
-      "energy_drift_rel": 1.2e-05,
-      "mode": "synthetic_dry_run"
+      "step_time_ms": 0.204,
+      "m_particles_per_sec": 0.3139,
+      "energy_drift_rel": 2.196e-08,
+      "initial_energy": -0.20136,
+      "final_energy": -0.20136,
+      "mode": "real_numerical_sim"
     },
     {
-      "backend": "newton_particle_proxy",
-      "particles": 4096,
+      "backend": "numpy_leapfrog_kdk",
+      "particles": 128,
       "softening_kpc": 1.5,
       "dt_myr": 0.5,
-      "step_time_ms": 0.62,
-      "m_particles_per_sec": 6.606,
-      "energy_drift_rel": 3.8e-05,
-      "mode": "synthetic_dry_run"
+      "step_time_ms": 0.975,
+      "m_particles_per_sec": 0.1313,
+      "energy_drift_rel": 1.561e-06,
+      "initial_energy": -0.18623,
+      "final_energy": -0.18623,
+      "mode": "real_numerical_sim"
     },
     {
-      "backend": "warp_kernel",
-      "particles": 16384,
+      "backend": "numpy_leapfrog_kdk",
+      "particles": 256,
       "softening_kpc": 1.5,
       "dt_myr": 0.5,
-      "step_time_ms": 0.886,
-      "m_particles_per_sec": 18.492,
-      "energy_drift_rel": 1.2e-05,
-      "mode": "synthetic_dry_run"
+      "step_time_ms": 3.992,
+      "m_particles_per_sec": 0.0641,
+      "energy_drift_rel": 2.998e-07,
+      "initial_energy": -0.17677,
+      "final_energy": -0.17677,
+      "mode": "real_numerical_sim"
     },
     {
-      "backend": "newton_particle_proxy",
-      "particles": 16384,
+      "backend": "numpy_leapfrog_kdk",
+      "particles": 512,
       "softening_kpc": 1.5,
       "dt_myr": 0.5,
-      "step_time_ms": 3.656,
-      "m_particles_per_sec": 4.481,
-      "energy_drift_rel": 3.8e-05,
-      "mode": "synthetic_dry_run"
-    },
-    {
-      "backend": "warp_kernel",
-      "particles": 65536,
-      "softening_kpc": 1.5,
-      "dt_myr": 0.5,
-      "step_time_ms": 4.365,
-      "m_particles_per_sec": 15.014,
-      "energy_drift_rel": 1.2e-05,
-      "mode": "synthetic_dry_run"
-    },
-    {
-      "backend": "newton_particle_proxy",
-      "particles": 65536,
-      "softening_kpc": 1.5,
-      "dt_myr": 0.5,
-      "step_time_ms": 21.561,
-      "m_particles_per_sec": 3.04,
-      "energy_drift_rel": 3.8e-05,
-      "mode": "synthetic_dry_run"
-    },
-    {
-      "backend": "warp_kernel",
-      "particles": 131072,
-      "softening_kpc": 1.5,
-      "dt_myr": 0.5,
-      "step_time_ms": 9.687,
-      "m_particles_per_sec": 13.531,
-      "energy_drift_rel": 1.2e-05,
-      "mode": "synthetic_dry_run"
-    },
-    {
-      "backend": "newton_particle_proxy",
-      "particles": 131072,
-      "softening_kpc": 1.5,
-      "dt_myr": 0.5,
-      "step_time_ms": 52.358,
-      "m_particles_per_sec": 2.503,
-      "energy_drift_rel": 3.8e-05,
-      "mode": "synthetic_dry_run"
+      "step_time_ms": 21.134,
+      "m_particles_per_sec": 0.0242,
+      "energy_drift_rel": 3.085e-08,
+      "initial_energy": -0.178,
+      "final_energy": -0.178,
+      "mode": "real_numerical_sim"
     }
   ]
 }

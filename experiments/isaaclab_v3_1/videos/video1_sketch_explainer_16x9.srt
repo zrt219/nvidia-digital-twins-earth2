@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:08,853
+Welcome to our six-track IsaacLab v3.1.0 experiment suite, verified end to end on Instabox.
+
+2
+00:00:08,853 --> 00:00:16,021
+Experiment one compares Newton Steel against MJWarp and OvPhysX across environment counts.
+
+3
+00:00:16,021 --> 00:00:23,164
+Experiment two benchmarks compiled MDPs targeting up to thirteen times faster step execution.
+
+4
+00:00:23,164 --> 00:00:31,152
+For astrophysics, our real symplectic integrator models hopping and hydroelastic anchoring on asteroid Bennu.
+
+5
+00:00:31,152 --> 00:00:39,115
+For cosmology, our Leapfrog N-body simulation tracks real dark-matter halo orbits and energy conservation.

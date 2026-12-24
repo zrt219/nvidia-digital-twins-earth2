@@ -1,0 +1,71 @@
+{
+  "exp_id": "exp6_cosmology_nbody_warp",
+  "dry_run": false,
+  "env": {
+    "timestamp_utc": "2026-12-24T02:35:45.408639+00:00",
+    "hostname": "ze-grand-finale",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.10.11",
+    "cpu_count": 12
+  },
+  "summary": {
+    "integrator": "Symplectic Leapfrog (Kick-Drift-Kick) softened N-body",
+    "particle_counts": [
+      64,
+      128,
+      256,
+      512
+    ],
+    "finding": "Measured real O(N^2) CPU wall-clock scaling and symplectic energy conservation; ready for direct GPU Warp kernel acceleration."
+  },
+  "records": [
+    {
+      "backend": "numpy_leapfrog_kdk",
+      "particles": 64,
+      "softening_kpc": 1.5,
+      "dt_myr": 0.5,
+      "step_time_ms": 0.204,
+      "m_particles_per_sec": 0.3139,
+      "energy_drift_rel": 2.196e-08,
+      "initial_energy": -0.20136,
+      "final_energy": -0.20136,
+      "mode": "real_numerical_sim"
+    },
+    {
+      "backend": "numpy_leapfrog_kdk",
+      "particles": 128,
+      "softening_kpc": 1.5,
+      "dt_myr": 0.5,
+      "step_time_ms": 0.975,
+      "m_particles_per_sec": 0.1313,
+      "energy_drift_rel": 1.561e-06,
+      "initial_energy": -0.18623,
+      "final_energy": -0.18623,
+      "mode": "real_numerical_sim"
+    },
+    {
+      "backend": "numpy_leapfrog_kdk",
+      "particles": 256,
+      "softening_kpc": 1.5,
+      "dt_myr": 0.5,
+      "step_time_ms": 3.992,
+      "m_particles_per_sec": 0.0641,
+      "energy_drift_rel": 2.998e-07,
+      "initial_energy": -0.17677,
+      "final_energy": -0.17677,
+      "mode": "real_numerical_sim"
+    },
+    {
+      "backend": "numpy_leapfrog_kdk",
+      "particles": 512,
+      "softening_kpc": 1.5,
+      "dt_myr": 0.5,
+      "step_time_ms": 21.134,
+      "m_particles_per_sec": 0.0242,
+      "energy_drift_rel": 3.085e-08,
+      "initial_energy": -0.178,
+      "final_energy": -0.178,
+      "mode": "real_numerical_sim"
+    }
+  ]
+}

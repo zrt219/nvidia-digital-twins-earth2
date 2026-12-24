@@ -1,0 +1,103 @@
+{
+  "exp_id": "exp2_compiled_mdps",
+  "dry_run": true,
+  "env": {
+    "timestamp_utc": "2026-12-24T02:35:44.985884+00:00",
+    "hostname": "ze-grand-finale",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.10.11",
+    "cpu_count": 12
+  },
+  "summary": {
+    "max_speedup_target": "13x (experimental compiled MDPs in v3.1.0)",
+    "num_envs_sweep": [
+      512,
+      1024,
+      4096,
+      8192,
+      16384
+    ]
+  },
+  "records": [
+    {
+      "task": "Isaac-Cartpole",
+      "exec_mode": "eager",
+      "num_envs": 512,
+      "mdp_step_ms": 0.5422,
+      "envs_per_sec": 944301.0,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "task": "Isaac-Cartpole",
+      "exec_mode": "compiled",
+      "num_envs": 512,
+      "mdp_step_ms": 0.1215,
+      "envs_per_sec": 4213991.8,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "task": "Isaac-Cartpole",
+      "exec_mode": "eager",
+      "num_envs": 1024,
+      "mdp_step_ms": 0.6343,
+      "envs_per_sec": 1614378.1,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "task": "Isaac-Cartpole",
+      "exec_mode": "compiled",
+      "num_envs": 1024,
+      "mdp_step_ms": 0.1342,
+      "envs_per_sec": 7630402.4,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "task": "Isaac-Cartpole",
+      "exec_mode": "eager",
+      "num_envs": 4096,
+      "mdp_step_ms": 1.1873,
+      "envs_per_sec": 3449844.2,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "task": "Isaac-Cartpole",
+      "exec_mode": "compiled",
+      "num_envs": 4096,
+      "mdp_step_ms": 0.1885,
+      "envs_per_sec": 21729443.0,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "task": "Isaac-Cartpole",
+      "exec_mode": "eager",
+      "num_envs": 8192,
+      "mdp_step_ms": 1.9246,
+      "envs_per_sec": 4256468.9,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "task": "Isaac-Cartpole",
+      "exec_mode": "compiled",
+      "num_envs": 8192,
+      "mdp_step_ms": 0.2291,
+      "envs_per_sec": 35757311.2,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "task": "Isaac-Cartpole",
+      "exec_mode": "eager",
+      "num_envs": 16384,
+      "mdp_step_ms": 3.3991,
+      "envs_per_sec": 4820099.4,
+      "mode": "synthetic_dry_run"
+    },
+    {
+      "task": "Isaac-Cartpole",
+      "exec_mode": "compiled",
+      "num_envs": 16384,
+      "mdp_step_ms": 0.2698,
+      "envs_per_sec": 60726464.0,
+      "mode": "synthetic_dry_run"
+    }
+  ]
+}

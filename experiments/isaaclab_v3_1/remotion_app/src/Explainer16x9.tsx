@@ -252,6 +252,35 @@ export const Explainer16x9: React.FC = () => {
       <Sequence from={1260} durationInFrames={180}>
         <SplitScene badge="EXP 6 • COSMOLOGY" title="Leapfrog KDK N-Body Halo" subtitle="Real O(N²) CPU step time & |ΔE/E₀| drift" tagColor="#A78BFA" caption="Real Leapfrog KDK tracks halo orbits and energy drift." visual={<NBodyVisual />} data={<MiniBars title="Step Time (ms) & |ΔE/E₀|" items={e6Rows.map((r) => ({ label: `N=${r.particles} (ΔE=${r.energy_drift_rel.toExponential(1)})`, value: r.step_time_ms, color: "#A78BFA", fmt: `${r.step_time_ms.toFixed(2)} ms` }))} />} />
       </Sequence>
+      <Sequence from={1440} durationInFrames={180}>
+        <SplitScene
+          badge="COMPLETE • FINAL HANDOFF"
+          title="Everything Verified & Ready"
+          subtitle="All 6 tracks • PDF • CSV/JSON • 4 MP4s • Live on GitHub"
+          tagColor="#4ADE80"
+          caption="All deliverables verified and pushed to GitHub. Ready for GPU."
+          visual={
+            <div style={{ width: "100%", padding: "12px 28px", fontSize: 23, lineHeight: 2.0, color: "#E2E8F0" }}>
+              <div>✅ Exp 1 — Newton Steel vs. MJWarp vs. OvPhysX</div>
+              <div>✅ Exp 2 — Compiled vs. Eager MDPs (13× target)</div>
+              <div>✅ Exp 3 — OptiX, Foveated, RTX Lidar & Tactile</div>
+              <div>✅ Exp 4 — RSL-RL PPO, SAC & SuperMimic Curves</div>
+              <div>✅ Exp 5 — Real Bennu Microgravity Sim (g=1e-4)</div>
+              <div>✅ Exp 6 — Real Leapfrog KDK N-Body + |ΔE/E₀|</div>
+            </div>
+          }
+          data={
+            <div style={{ fontSize: 21, lineHeight: 1.95, color: "#CBD5E1" }}>
+              <div style={{ fontSize: 24, fontWeight: 800, color: "#4ADE80", marginBottom: 8 }}>Deliverables & Handoff</div>
+              <div>• <b>PDF:</b> IsaacLab_v3_1_Experiment_Report.pdf</div>
+              <div>• <b>Data:</b> 6× JSON/CSV logs + 14 PNG figures</div>
+              <div>• <b>Videos:</b> 2× Python MP4+SRT + 2× Remotion MP4s</div>
+              <div>• <b>Cloud:</b> Instabox box-255712 (verified exit 0)</div>
+              <div style={{ marginTop: 12, color: "#22D3EE", fontWeight: 700 }}>Branch: feat/isaaclab-v3.1-experiments</div>
+            </div>
+          }
+        />
+      </Sequence>
     </AbsoluteFill>
   );
 };

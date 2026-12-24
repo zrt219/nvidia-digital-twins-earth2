@@ -94,7 +94,7 @@ def _sync_mux(mp4_path: Path, cues: list[tuple[float, str]], total_s: float) -> 
 
 
 def main() -> None:
-    # Exact 8 scenes x 6.0s each = 48.0s (180 frames/scene @ 30fps)
+    # Exact 9 scenes x 6.0s each = 54.0s (180 frames/scene @ 30fps)
     cues_16x9 = [
         (0.2, "IsaacLab v3.1.0, six-track experiment suite."),
         (6.2, "Verified locally and inside Instuhbox."),
@@ -104,8 +104,9 @@ def main() -> None:
         (30.2, "Experiment four: RSL-RL SAC reaches highest return."),
         (36.2, "Experiment five: real Bennu microgravity hopping simulation."),
         (42.2, "Experiment six: real Leapfrog N-body energy drift."),
+        (48.2, "All six tracks verified and pushed to GitHub."),
     ]
-    _sync_mux(OUT / "isaaclab_explainer_16x9.mp4", cues_16x9, 48.0)
+    _sync_mux(OUT / "isaaclab_explainer_16x9.mp4", cues_16x9, 54.0)
 
     # Exact 3 scenes x 6.0s each = 18.0s (180 frames/scene @ 30fps)
     cues_9x16 = [

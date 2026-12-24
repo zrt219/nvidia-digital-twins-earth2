@@ -1,0 +1,17 @@
+sensor,num_envs,render_throughput_fps,speedup_vs_legacy_kit,frame_latency_ms,mode
+optix_rgb_camera,64,6200.0,14.0,10.323,synthetic_dry_run
+optix_rgb_camera,256,15266.2,14.0,16.769,synthetic_dry_run
+optix_rgb_camera,512,23955.2,14.0,21.373,synthetic_dry_run
+optix_rgb_camera,1024,37589.8,14.0,27.241,synthetic_dry_run
+foveated_camera,64,8100.0,18.5,7.901,synthetic_dry_run
+foveated_camera,256,19944.5,18.5,12.836,synthetic_dry_run
+foveated_camera,512,31296.3,18.5,16.36,synthetic_dry_run
+foveated_camera,1024,49109.2,18.5,20.851,synthetic_dry_run
+standalone_rtx_lidar,64,9400.0,10.2,6.809,synthetic_dry_run
+standalone_rtx_lidar,256,23145.5,10.2,11.06,synthetic_dry_run
+standalone_rtx_lidar,512,36319.2,10.2,14.097,synthetic_dry_run
+standalone_rtx_lidar,1024,56990.9,10.2,17.968,synthetic_dry_run
+hydroelastic_tactile,64,11800.0,6.5,5.424,synthetic_dry_run
+hydroelastic_tactile,256,29055.0,6.5,8.811,synthetic_dry_run
+hydroelastic_tactile,512,45592.2,6.5,11.23,synthetic_dry_run
+hydroelastic_tactile,1024,71541.8,6.5,14.313,synthetic_dry_run

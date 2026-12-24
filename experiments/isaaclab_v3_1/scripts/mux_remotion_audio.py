@@ -3,11 +3,17 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "remotion_app" / "out"
 TMP = ROOT / "remotion_app" / "_tmp_sync"
+
+
+def _wav_duration(wav_path: Path) -> float:
+    with wave.open(str(wav_path), "rb") as w:
+        return w.getnframes() / float(w.getframerate())
 
 
 def _tts(text: str, wav_path: Path, rate: int = -1) -> None:
@@ -32,9 +38,24 @@ def _sync_mux(mp4_path: Path, cues: list[tuple[float, str]], total_s: float) -> 
     filter_parts = []
     mix_labels = []
 
+    print(f"Checking cue timings for {mp4_path.name} (total={total_s:.2f}s, rate=-1):")
     for i, (start_s, text) in enumerate(cues):
         wav_p = TMP / f"cue_{i:02d}.wav"
         _tts(text, wav_p, rate=-1)
+        dur_s = _wav_duration(wav_p)
+        end_s = start_s + dur_s
+        next_s = cues[i + 1][0] if i + 1 < len(cues) else total_s
+        gap_s = next_s - end_s
+        status = "ok" if gap_s >= 0.0 else "OVERLAP"
+        print(
+            f"  cue {i:02d}: start={start_s:5.2f}s dur={dur_s:5.3f}s "
+            f"end={end_s:6.3f}s next={next_s:5.2f}s gap={gap_s:+6.3f}s [{status}] | {text}"
+        )
+        if gap_s < 0.0:
+            raise ValueError(
+                f"Audio overlap detected in {mp4_path.name} cue {i:02d}: "
+                f"end={end_s:.3f}s > next={next_s:.2f}s (overlap={-gap_s:.3f}s)"
+            )
         inputs += ["-i", str(wav_p)]
         delay_ms = int(round(start_s * 1000))
         in_idx = i + 1
@@ -76,8 +97,8 @@ def main() -> None:
     # Exact 8 scenes x 6.0s each = 48.0s (180 frames/scene @ 30fps)
     cues_16x9 = [
         (0.2, "IsaacLab v3.1.0, six-track experiment suite."),
-        (6.2, "Verified locally and inside Instabox box 255712."),
-        (12.2, "Experiment one: Newton Steel leads at 4,096 environments."),
+        (6.2, "Verified locally and inside Instabox."),
+        (12.2, "Experiment one: Newton Steel leads at 4K envs."),
         (18.2, "Experiment two: compiled MDPs slash step latency."),
         (24.2, "Experiment three: OptiX, lidar, and tactile sensors."),
         (30.2, "Experiment four: RSL-RL SAC reaches highest return."),
